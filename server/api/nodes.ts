@@ -5,8 +5,15 @@ const execFileAsync = promisify(execFile)
 
 export default defineEventHandler(async () => {
   try {
-    const { stdout } = await execFileAsync('kubectl', ['get', 'nodes'])
-    return stdout
+    const { stdout: raw } = await execFileAsync('kubectl', ['get', 'nodes'])
+
+    const [, ...rows] = raw.trim().split('\n')
+    const nodes = rows.map((row) => {
+      const [name, status, roles, age, version] = row.trim().split(/\s+/)
+      return { name, status, roles, age, version }
+    })
+
+    return { raw, nodes }
   } catch (error) {
     const { stderr, message } = error as Error & { stderr?: string }
     throw createError({
