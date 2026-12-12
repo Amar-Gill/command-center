@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data, status, error, refresh } = await useFetch('/api/nodes')
+const { data, error, refresh } = await useFetch('/api/nodes')
 
 const errorMessage = computed(() => {
   const data = error.value?.data as { message?: string } | undefined
@@ -19,7 +19,7 @@ const errorMessage = computed(() => {
         color="neutral"
         variant="subtle"
         size="sm"
-        :loading="status === 'pending'"
+        loading-auto
         @click="() => refresh()"
       />
     </div>
