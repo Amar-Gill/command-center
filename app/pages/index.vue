@@ -1,19 +1,39 @@
+<script setup lang="ts">
+const { data, error, refresh } = await useFetch('/api/context')
+
+const errorMessage = computed(() => {
+  const data = error.value?.data as { message?: string } | undefined
+  return data?.message || error.value?.message
+})
+</script>
+
 <template>
   <UContainer class="w-full py-12">
-    <h1 class="text-3xl font-semibold text-highlighted">
-      Welcome
-    </h1>
-    <div class="flex gap-3 mt-6">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-mono text-[13px] text-highlighted">
+        kubectl cluster-info
+      </h2>
       <UButton
-        to="/node"
-        label="View nodes"
-        trailing-icon="i-lucide-arrow-right"
-      />
-      <UButton
-        to="/namespace"
-        label="View namespaces"
-        trailing-icon="i-lucide-arrow-right"
+        icon="i-lucide-refresh-cw"
+        label="Refresh"
+        color="neutral"
+        variant="subtle"
+        size="sm"
+        loading-auto
+        @click="() => refresh()"
       />
     </div>
+
+    <UAlert
+      v-if="error"
+      color="error"
+      variant="subtle"
+      title="kubectl cluster-info failed"
+      :description="errorMessage"
+    />
+    <pre
+      v-else-if="data"
+      class="overflow-x-auto rounded-lg border border-muted bg-elevated/50 p-4 font-mono text-[13px] text-highlighted"
+    >{{ data.currentClusterInfo }}</pre>
   </UContainer>
 </template>
