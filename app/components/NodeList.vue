@@ -1,12 +1,4 @@
 <script setup lang="ts">
-interface NodeItem {
-  name: string
-  status: string
-  roles: string
-  age: string
-  version: string
-}
-
 defineProps<{
   nodes: NodeItem[]
 }>()
