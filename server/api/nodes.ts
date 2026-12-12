@@ -9,7 +9,7 @@ export default defineEventHandler(async () => {
 
     const [, ...rows] = raw.trim().split('\n')
     const nodes = rows.map((row) => {
-      const [name, status, roles, age, version] = row.trim().split(/\s+/)
+      const [name = '', status = '', roles = '', age = '', version = ''] = row.trim().split(/\s+/)
       return { name, status, roles, age, version }
     })
 
