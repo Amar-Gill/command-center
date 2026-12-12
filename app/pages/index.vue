@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { data, error, refresh } = await useFetch('/api/context')
+const { data, error, refresh } = await useFetch('/api/context', {
+  key: 'context'
+})
 
 const errorMessage = computed(() => {
   const data = error.value?.data as { message?: string } | undefined
