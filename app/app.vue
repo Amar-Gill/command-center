@@ -25,11 +25,11 @@ const { data: contextsData } = await useFetch('/api/context')
 const links = [
   {
     label: 'Nodes',
-    to: '/nodes'
+    to: '/node'
   },
   {
     label: 'Namespaces',
-    to: '/namespaces'
+    to: '/namespace'
   }
 ]
 </script>

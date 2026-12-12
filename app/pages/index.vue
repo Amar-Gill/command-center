@@ -5,12 +5,12 @@
     </h1>
     <div class="flex gap-3 mt-6">
       <UButton
-        to="/nodes"
+        to="/node"
         label="View nodes"
         trailing-icon="i-lucide-arrow-right"
       />
       <UButton
-        to="/namespaces"
+        to="/namespace"
         label="View namespaces"
         trailing-icon="i-lucide-arrow-right"
       />
