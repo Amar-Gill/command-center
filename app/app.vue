@@ -1,18 +1,15 @@
 <script setup lang="ts">
 useHead({
-  meta: [
-    { name: 'viewport', content: 'width=device-width, initial-scale=1' }
-  ],
-  link: [
-    { rel: 'icon', href: '/favicon.ico' }
-  ],
+  meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
+  link: [{ rel: 'icon', href: '/favicon.ico' }],
   htmlAttrs: {
     lang: 'en'
   }
 })
 
 const title = 'Nuxt Starter Template'
-const description = 'A clean slate for your next Nuxt app. Everything you need to start, nothing you\'ll delete. Nuxt UI, Tailwind CSS, TypeScript and ESLint, configured and ready to go.'
+const description
+  = 'A clean slate for your next Nuxt app. Everything you need to start, nothing you\'ll delete. Nuxt UI, Tailwind CSS, TypeScript and ESLint, configured and ready to go.'
 
 useSeoMeta({
   title,
@@ -23,19 +20,16 @@ useSeoMeta({
   twitterCard: 'summary_large_image'
 })
 
-const links = [{
-  label: 'Docs',
-  to: 'https://ui.nuxt.com/docs/getting-started',
-  target: '_blank' as const
-}, {
-  label: 'Components',
-  to: 'https://ui.nuxt.com/docs/components',
-  target: '_blank' as const
-}, {
-  label: 'Templates',
-  to: 'https://ui.nuxt.com/templates',
-  target: '_blank' as const
-}]
+const links = [
+  {
+    label: 'Nodes',
+    to: '/nodes'
+  },
+  {
+    label: 'Namespaces',
+    to: '/namespaces'
+  }
+]
 </script>
 
 <template>
@@ -59,7 +53,6 @@ const links = [{
             :key="link.label"
             :to="link.to"
             :label="link.label"
-            :target="link.target"
             color="neutral"
             variant="ghost"
             class="hidden lg:inline-flex font-medium text-muted hover:text-highlighted"
@@ -95,7 +88,9 @@ const links = [{
         <NuxtPage />
       </UMain>
 
-      <UFooter :ui="{ root: 'border-t border-muted', container: 'py-4 lg:py-4' }">
+      <UFooter
+        :ui="{ root: 'border-t border-muted', container: 'py-4 lg:py-4' }"
+      >
         <template #left>
           <p class="text-[13px] text-dimmed">
             Get started by editing
