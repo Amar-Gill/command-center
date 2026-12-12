@@ -20,6 +20,8 @@ useSeoMeta({
   twitterCard: 'summary_large_image'
 })
 
+const { data: contextsData } = await useFetch('/api/context')
+
 const links = [
   {
     label: 'Nodes',
@@ -44,7 +46,7 @@ const links = [
             <AppLogo class="w-auto h-6 shrink-0" />
           </NuxtLink>
 
-          <TemplateMenu />
+          <ContextMenu :contexts="contextsData?.contexts ?? []" />
         </template>
 
         <template #right>
