@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data, error, refresh } = await useFetch('/api/namespaces')
+const { data, error, refresh } = await useFetch('/api/namespace')
 
 const errorMessage = computed(() => {
   const data = error.value?.data as { message?: string } | undefined
