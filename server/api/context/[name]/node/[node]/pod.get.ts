@@ -33,7 +33,8 @@ export default defineEventHandler(async (event) => {
       `--field-selector=spec.nodeName=${node}`
     ])
 
-    // RESTARTS can contain spaces (e.g. "1 (5m ago)"), so slice by header offsets instead of splitting on whitespace
+    // RESTARTS can contain spaces (e.g. "1 (5m ago)"), so slice by header offsets instead of splitting on whitespace.
+    // Match whole words so NAME doesn't resolve to the start of NAMESPACE
     const [header = '', ...rows] = raw.trimEnd().split('\n')
     const offsets = [
       'NAMESPACE',
@@ -42,7 +43,7 @@ export default defineEventHandler(async (event) => {
       'STATUS',
       'RESTARTS',
       'AGE'
-    ].map(column => header.indexOf(column))
+    ].map(column => header.search(new RegExp(`\\b${column}\\b`)))
     const cell = (row: string, index: number) =>
       row.slice(offsets[index], offsets[index + 1]).trim()
 
