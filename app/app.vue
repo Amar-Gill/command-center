@@ -20,7 +20,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image'
 })
 
-const { data: contextsData } = await useFetch('/api/context', {
+const { data: contextsData } = await useAPI('/api/context', {
   key: 'context'
 })
 

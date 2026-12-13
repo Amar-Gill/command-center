@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data, error, refresh } = await useFetch('/api/context', {
+const { data, error, refresh } = await useAPI('/api/context', {
   key: 'context'
 })
 

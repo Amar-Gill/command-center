@@ -2,7 +2,7 @@
 const route = useRoute()
 const name = computed(() => String(route.params.name))
 
-const { data, error, refresh } = await useFetch(
+const { data, error, refresh } = await useAPI(
   () => `/api/context/${encodeURIComponent(name.value)}/namespace`
 )
 
