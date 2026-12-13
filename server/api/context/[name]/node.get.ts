@@ -1,6 +1,6 @@
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
   try {
-    const { stdout: raw } = await execFileAsync('kubectl', ['get', 'nodes'])
+    const { stdout: raw } = await kubectlInContext(event, ['get', 'nodes'])
 
     const [, ...rows] = raw.trim().split('\n')
     const nodes = rows.map((row): NodeItem => {
@@ -12,6 +12,8 @@ export default defineEventHandler(async () => {
 
     return { raw, nodes }
   } catch (error) {
+    if (isError(error)) throw error
+
     const { stderr, message } = error as Error & { stderr?: string }
     throw createError({
       statusCode: 500,

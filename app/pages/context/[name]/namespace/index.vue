@@ -1,5 +1,10 @@
 <script setup lang="ts">
-const { data, error, refresh } = await useFetch('/api/namespace')
+const route = useRoute()
+const name = computed(() => String(route.params.name))
+
+const { data, error, refresh } = await useFetch(
+  () => `/api/context/${encodeURIComponent(name.value)}/namespace`
+)
 
 const errorMessage = computed(() => {
   const data = error.value?.data as { message?: string } | undefined
@@ -11,7 +16,7 @@ const errorMessage = computed(() => {
   <UContainer class="w-full py-12">
     <div class="flex items-center justify-between mb-3">
       <h2 class="font-mono text-[13px] text-highlighted">
-        kubectl get namespaces
+        kubectl --context {{ name }} get namespaces
       </h2>
       <UButton
         icon="i-lucide-refresh-cw"

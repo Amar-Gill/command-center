@@ -41,16 +41,29 @@ async function switchContext(name: string) {
   }
 }
 
-const links = [
-  {
-    label: 'Nodes',
-    to: '/node'
-  },
-  {
-    label: 'Namespaces',
-    to: '/namespace'
-  }
-]
+const route = useRoute()
+
+const activeContext = computed(
+  () =>
+    (route.params.name as string | undefined)
+    ?? contextsData.value?.contexts.find(context => context.current)?.name
+)
+
+const links = computed(() => {
+  if (!activeContext.value) return []
+
+  const base = `/context/${encodeURIComponent(activeContext.value)}`
+  return [
+    {
+      label: 'Nodes',
+      to: `${base}/node`
+    },
+    {
+      label: 'Namespaces',
+      to: `${base}/namespace`
+    }
+  ]
+})
 </script>
 
 <template>

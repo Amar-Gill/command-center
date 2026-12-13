@@ -1,6 +1,6 @@
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
   try {
-    const { stdout: raw } = await execFileAsync('kubectl', [
+    const { stdout: raw } = await kubectlInContext(event, [
       'get',
       'namespaces'
     ])
@@ -13,6 +13,8 @@ export default defineEventHandler(async () => {
 
     return { raw, namespaces }
   } catch (error) {
+    if (isError(error)) throw error
+
     const { stderr, message } = error as Error & { stderr?: string }
     throw createError({
       statusCode: 500,
