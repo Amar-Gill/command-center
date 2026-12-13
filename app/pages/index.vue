@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { data, error, refresh } = await useFetch('/api/cluster-info')
+const { data, error, refresh } = await useFetch('/api/context', {
+  key: 'context'
+})
 
 const errorMessage = computed(() => {
   const data = error.value?.data as { message?: string } | undefined
@@ -11,7 +13,7 @@ const errorMessage = computed(() => {
   <UContainer class="w-full py-12">
     <div class="flex items-center justify-between mb-3">
       <h2 class="font-mono text-[13px] text-highlighted">
-        kubectl cluster-info
+        kubectl config get-contexts
       </h2>
       <UButton
         icon="i-lucide-refresh-cw"
@@ -28,12 +30,18 @@ const errorMessage = computed(() => {
       v-if="error"
       color="error"
       variant="subtle"
-      title="kubectl cluster-info failed"
+      title="kubectl config get-contexts failed"
       :description="errorMessage"
     />
-    <pre
-      v-else-if="data"
-      class="overflow-x-auto rounded-lg border border-muted bg-elevated/50 p-4 font-mono text-[13px] text-highlighted"
-    >{{ data.raw }}</pre>
+    <template v-else-if="data">
+      <ContextList
+        :contexts="data.contexts"
+        class="mb-6"
+      />
+
+      <pre
+        class="overflow-x-auto rounded-lg border border-muted bg-elevated/50 p-4 font-mono text-[13px] text-highlighted"
+      >{{ data.raw }}</pre>
+    </template>
   </UContainer>
 </template>
