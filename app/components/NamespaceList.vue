@@ -1,5 +1,6 @@
 <script setup lang="ts">
 defineProps<{
+  context: string
   namespaces: NamespaceItem[]
 }>()
 </script>
@@ -11,9 +12,12 @@ defineProps<{
       :key="namespace.name"
     >
       <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="font-mono text-sm font-semibold text-highlighted truncate">
+        <NuxtLink
+          :to="`/context/${encodeURIComponent(context)}/namespace/${encodeURIComponent(namespace.name)}`"
+          class="font-mono text-sm font-semibold text-highlighted truncate hover:underline"
+        >
           {{ namespace.name }}
-        </span>
+        </NuxtLink>
         <UBadge
           :label="namespace.status"
           :color="namespace.status === 'Active' ? 'success' : 'warning'"

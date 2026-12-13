@@ -38,6 +38,7 @@ const errorMessage = computed(() => {
     />
     <template v-else-if="data">
       <NamespaceList
+        :context="name"
         :namespaces="data.namespaces"
         class="mb-6"
       />
