@@ -37,6 +37,7 @@ const links = [
 </script>
 
 <template>
+  <NuxtLoadingIndicator />
   <UApp>
     <div class="flex flex-col min-h-screen">
       <UHeader :ui="{ root: 'border-transparent' }">
