@@ -5,3 +5,7 @@ export type PodItem = {
   restarts: string
   age: string
 }
+
+export type NodePodItem = PodItem & {
+  namespace: string
+}
