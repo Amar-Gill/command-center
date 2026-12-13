@@ -18,6 +18,27 @@ export default defineEventHandler(async (event) => {
       })
     }
 
+    try {
+      await execFileAsync('kubectl', [
+        '--context', name,
+        '--request-timeout=5s',
+        'get', '--raw', '/version'
+      ])
+    } catch (probeError) {
+      const { stderr, message } = probeError as Error & { stderr?: string }
+      const lastLine = (stderr || message)
+        .split('\n')
+        .map(line => line.replace(/^[EWIF]\d{4} \S+\s+\d+\s+\S+\]\s*/, '').trim())
+        .filter(Boolean)
+        .pop()
+
+      throw createError({
+        statusCode: 503,
+        statusMessage: 'Cluster unreachable',
+        message: `Cluster "${name}" is unreachable: ${lastLine}`
+      })
+    }
+
     await execFileAsync('kubectl', ['config', 'use-context', name])
 
     return { name }
