@@ -1,7 +1,5 @@
 <script setup lang="ts">
-const { data, error, refresh } = await useFetch('/api/context', {
-  key: 'context'
-})
+const { data, error, refresh } = await useFetch('/api/cluster-info')
 
 const errorMessage = computed(() => {
   const data = error.value?.data as { message?: string } | undefined
@@ -36,6 +34,6 @@ const errorMessage = computed(() => {
     <pre
       v-else-if="data"
       class="overflow-x-auto rounded-lg border border-muted bg-elevated/50 p-4 font-mono text-[13px] text-highlighted"
-    >{{ data.currentClusterInfo }}</pre>
+    >{{ data.raw }}</pre>
   </UContainer>
 </template>

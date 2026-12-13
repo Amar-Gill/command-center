@@ -10,10 +10,6 @@ export default defineEventHandler(async () => {
       'get-contexts'
     ])
 
-    const { stdout: currentClusterInfo } = await execFileAsync('kubectl', [
-      'cluster-info'
-    ])
-
     // Columns can be empty (CURRENT, NAMESPACE), so slice by header offsets instead of splitting on whitespace
     const [header = '', ...rows] = raw.trimEnd().split('\n')
     const offsets = ['CURRENT', 'NAME', 'CLUSTER', 'AUTHINFO', 'NAMESPACE'].map(
@@ -32,7 +28,7 @@ export default defineEventHandler(async () => {
       })
     )
 
-    return { raw, contexts, currentClusterInfo }
+    return { raw, contexts }
   } catch (error) {
     const { stderr, message } = error as Error & { stderr?: string }
     throw createError({
