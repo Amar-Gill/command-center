@@ -24,6 +24,23 @@ const { data: contextsData } = await useFetch('/api/context', {
   key: 'context'
 })
 
+const toast = useToast()
+
+async function switchContext(name: string) {
+  try {
+    await $fetch('/api/context', { method: 'POST', body: { name } })
+    await refreshNuxtData()
+    toast.add({ title: `Switched to ${name}`, color: 'success' })
+  } catch (error) {
+    const data = (error as { data?: { message?: string } }).data
+    toast.add({
+      title: 'Failed to switch context',
+      description: data?.message || (error as Error).message,
+      color: 'error'
+    })
+  }
+}
+
 const links = [
   {
     label: 'Nodes',
@@ -49,7 +66,10 @@ const links = [
             <AppLogo class="w-auto h-6 shrink-0" />
           </NuxtLink>
 
-          <ContextMenu :contexts="contextsData?.contexts ?? []" />
+          <ContextMenu
+            :contexts="contextsData?.contexts ?? []"
+            @select="switchContext"
+          />
         </template>
 
         <template #right>

@@ -5,14 +5,20 @@ const props = defineProps<{
   contexts: ContextItem[]
 }>()
 
+const emit = defineEmits<{
+  select: [name: string]
+}>()
+
 const current = computed(() => props.contexts.find(context => context.current))
 
 const items = computed<DropdownMenuItem[]>(() =>
   props.contexts.map(context => ({
     label: context.name,
-    color: 'primary',
-    checked: context.current,
-    type: 'checkbox'
+    color: context.current ? 'primary' : 'neutral',
+    icon: context.current ? 'i-lucide-check' : undefined,
+    onSelect: () => {
+      if (!context.current) emit('select', context.name)
+    }
   }))
 )
 </script>
