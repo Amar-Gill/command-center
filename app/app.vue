@@ -52,14 +52,10 @@ const links = [
         </template>
 
         <template #right>
-          <UButton
-            v-for="link in links"
-            :key="link.label"
-            :to="link.to"
-            :label="link.label"
-            color="neutral"
-            variant="ghost"
-            class="hidden lg:inline-flex font-medium text-muted hover:text-highlighted"
+          <UNavigationMenu
+            :items="links"
+            variant="link"
+            class="hidden lg:flex"
           />
 
           <USeparator
