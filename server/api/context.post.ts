@@ -1,13 +1,13 @@
-import { execFile } from 'node:child_process'
-import { promisify } from 'node:util'
-
-const execFileAsync = promisify(execFile)
-
 export default defineEventHandler(async (event) => {
   const { name } = await readBody<{ name?: string }>(event)
 
   try {
-    const { stdout } = await execFileAsync('kubectl', ['config', 'get-contexts', '-o', 'name'])
+    const { stdout } = await execFileAsync('kubectl', [
+      'config',
+      'get-contexts',
+      '-o',
+      'name'
+    ])
     const available = stdout.trim().split('\n')
 
     if (!name || !available.includes(name)) {
@@ -20,15 +20,20 @@ export default defineEventHandler(async (event) => {
 
     try {
       await execFileAsync('kubectl', [
-        '--context', name,
+        '--context',
+        name,
         '--request-timeout=5s',
-        'get', '--raw', '/version'
+        'get',
+        '--raw',
+        '/version'
       ])
     } catch (probeError) {
       const { stderr, message } = probeError as Error & { stderr?: string }
       const lastLine = (stderr || message)
         .split('\n')
-        .map(line => line.replace(/^[EWIF]\d{4} \S+\s+\d+\s+\S+\]\s*/, '').trim())
+        .map(line =>
+          line.replace(/^[EWIF]\d{4} \S+\s+\d+\s+\S+\]\s*/, '').trim()
+        )
         .filter(Boolean)
         .pop()
 

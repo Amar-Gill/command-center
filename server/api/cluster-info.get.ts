@@ -1,8 +1,3 @@
-import { execFile } from 'node:child_process'
-import { promisify } from 'node:util'
-
-const execFileAsync = promisify(execFile)
-
 export default defineEventHandler(async () => {
   try {
     const { stdout: raw } = await execFileAsync('kubectl', ['cluster-info'])
