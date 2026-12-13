@@ -5,21 +5,30 @@ const props = defineProps<{
   contexts: ContextItem[]
 }>()
 
-const emit = defineEmits<{
-  select: [name: string]
-}>()
+const route = useRoute()
 
-const current = computed(() => props.contexts.find(context => context.current))
+const routeContext = computed(() => route.params.name as string | undefined)
+
+const selected = computed(
+  () =>
+    routeContext.value
+    ?? props.contexts.find(context => context.current)?.name
+)
 
 const items = computed<DropdownMenuItem[]>(() =>
-  props.contexts.map(context => ({
-    label: context.name,
-    color: context.current ? 'primary' : 'neutral',
-    icon: context.current ? 'i-lucide-check' : undefined,
-    onSelect: () => {
-      if (!context.current) emit('select', context.name)
+  props.contexts.map((context) => {
+    const isSelected = context.name === selected.value
+    return {
+      label: context.name,
+      color: isSelected ? 'primary' : 'neutral',
+      icon: isSelected ? 'i-lucide-check' : undefined,
+      onSelect: () => {
+        if (context.name !== routeContext.value) {
+          navigateTo(`/context/${encodeURIComponent(context.name)}`)
+        }
+      }
     }
-  }))
+  })
 )
 </script>
 
@@ -33,7 +42,7 @@ const items = computed<DropdownMenuItem[]>(() =>
     size="xs"
   >
     <UButton
-      :label="current?.name ?? 'Contexts'"
+      :label="selected ?? 'Contexts'"
       variant="subtle"
       trailing-icon="i-lucide-chevron-down"
       size="xs"
