@@ -38,6 +38,7 @@ const errorMessage = computed(() => {
     />
     <template v-else-if="data">
       <NodeList
+        :context="name"
         :nodes="data.nodes"
         class="mb-6"
       />

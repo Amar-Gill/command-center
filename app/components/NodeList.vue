@@ -1,5 +1,6 @@
 <script setup lang="ts">
 defineProps<{
+  context: string
   nodes: NodeItem[]
 }>()
 </script>
@@ -11,9 +12,12 @@ defineProps<{
       :key="node.name"
     >
       <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="font-mono text-sm font-semibold text-highlighted truncate">
+        <NuxtLink
+          :to="`/context/${encodeURIComponent(context)}/node/${encodeURIComponent(node.name)}`"
+          class="font-mono text-sm font-semibold text-highlighted truncate hover:underline"
+        >
           {{ node.name }}
-        </span>
+        </NuxtLink>
         <UBadge
           :label="node.status"
           :color="node.status === 'Ready' ? 'success' : 'error'"
