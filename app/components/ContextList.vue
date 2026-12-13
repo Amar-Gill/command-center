@@ -11,9 +11,12 @@ defineProps<{
       :key="context.name"
     >
       <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="font-mono text-sm font-semibold text-highlighted truncate">
+        <NuxtLink
+          :to="{ name: 'context-name', params: { name: context.name } }"
+          class="font-mono text-sm font-semibold text-highlighted truncate hover:underline"
+        >
           {{ context.name }}
-        </span>
+        </NuxtLink>
         <UBadge
           v-if="context.current"
           label="Current"
