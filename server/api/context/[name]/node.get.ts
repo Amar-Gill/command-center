@@ -1,6 +1,12 @@
 export default defineEventHandler(async (event) => {
   try {
-    const { stdout: raw } = await kubectlInContext(event, ['get', 'nodes'])
+    const context = await validateContext(event)
+
+    const { stdout: raw } = await execKubectl([
+      `--context=${context}`,
+      'get',
+      'nodes'
+    ])
 
     const [, ...rows] = raw.trim().split('\n')
     const nodes = rows.map((row): NodeItem => {

@@ -2,6 +2,8 @@ export default defineEventHandler(async (event) => {
   const node = getRouterParam(event, 'node')
 
   try {
+    const context = await validateContext(event)
+
     if (!node) {
       throw createError({
         statusCode: 400,
@@ -11,7 +13,7 @@ export default defineEventHandler(async (event) => {
     }
 
     try {
-      await kubectlInContext(event, ['get', 'node', node])
+      await execKubectl([`--context=${context}`, 'get', 'node', node])
     } catch (error) {
       if (isError(error)) throw error
 
@@ -26,7 +28,8 @@ export default defineEventHandler(async (event) => {
       throw error
     }
 
-    const { stdout: raw } = await kubectlInContext(event, [
+    const { stdout: raw } = await execKubectl([
+      `--context=${context}`,
       'get',
       'pods',
       '-A',

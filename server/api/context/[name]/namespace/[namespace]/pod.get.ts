@@ -2,6 +2,8 @@ export default defineEventHandler(async (event) => {
   const namespace = getRouterParam(event, 'namespace')
 
   try {
+    const context = await validateContext(event)
+
     if (!namespace) {
       throw createError({
         statusCode: 400,
@@ -11,7 +13,12 @@ export default defineEventHandler(async (event) => {
     }
 
     try {
-      await kubectlInContext(event, ['get', 'namespace', namespace])
+      await execKubectl([
+        `--context=${context}`,
+        'get',
+        'namespace',
+        namespace
+      ])
     } catch (error) {
       if (isError(error)) throw error
 
@@ -26,7 +33,8 @@ export default defineEventHandler(async (event) => {
       throw error
     }
 
-    const { stdout: raw } = await kubectlInContext(event, [
+    const { stdout: raw } = await execKubectl([
+      `--context=${context}`,
       `--namespace=${namespace}`,
       'get',
       'pods'

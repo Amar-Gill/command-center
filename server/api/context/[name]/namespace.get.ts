@@ -1,6 +1,9 @@
 export default defineEventHandler(async (event) => {
   try {
-    const { stdout: raw } = await kubectlInContext(event, [
+    const context = await validateContext(event)
+
+    const { stdout: raw } = await execKubectl([
+      `--context=${context}`,
       'get',
       'namespaces'
     ])

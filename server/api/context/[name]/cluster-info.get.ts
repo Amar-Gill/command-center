@@ -1,6 +1,11 @@
 export default defineEventHandler(async (event) => {
   try {
-    const { stdout: raw } = await kubectlInContext(event, ['cluster-info'])
+    const context = await validateContext(event)
+
+    const { stdout: raw } = await execKubectl([
+      `--context=${context}`,
+      'cluster-info'
+    ])
 
     return { raw }
   } catch (error) {

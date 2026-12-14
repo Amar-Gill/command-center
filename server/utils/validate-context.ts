@@ -1,10 +1,10 @@
 import type { H3Event } from 'h3'
 
-export async function kubectlInContext(event: H3Event, args: string[]) {
+export async function validateContext(event: H3Event) {
   const name = getRouterParam(event, 'name')
 
   try {
-    const { stdout } = await execFileAsync('kubectl', [
+    const { stdout } = await execKubectl([
       'config',
       'get-contexts',
       '-o',
@@ -18,6 +18,8 @@ export async function kubectlInContext(event: H3Event, args: string[]) {
         message: `Context "${name}" does not exist`
       })
     }
+
+    return name
   } catch (error) {
     if (isError(error)) throw error
 
@@ -28,10 +30,4 @@ export async function kubectlInContext(event: H3Event, args: string[]) {
       message: stderr || message
     })
   }
-
-  return execFileAsync('kubectl', [
-    `--context=${name}`,
-    '--request-timeout=5s',
-    ...args
-  ])
 }

@@ -1,9 +1,6 @@
 export default defineEventHandler(async () => {
   try {
-    const { stdout: raw } = await execFileAsync('kubectl', [
-      'config',
-      'get-contexts'
-    ])
+    const { stdout: raw } = await execKubectl(['config', 'get-contexts'])
 
     // Columns can be empty (CURRENT, NAMESPACE), so slice by header offsets instead of splitting on whitespace
     const [header = '', ...rows] = raw.trimEnd().split('\n')
